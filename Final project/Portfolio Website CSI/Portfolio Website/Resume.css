@@ -584,3 +584,50 @@ body:has(dialog[open]) {
     font-size: 13px;
   }
 }
+.featured {
+  display: flex;
+  flex-direction: column;
+}
+.featured img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+.featured h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.featured svg {
+  color: var(--blue);
+}
+.featured a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.featured b {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.featured:nth-child(n + 3),
+details {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+details {
+  margin-top: 40px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 800;
+  width: fit-content;
+}
+summary:hover {
+  color: var(--blue);
+}
