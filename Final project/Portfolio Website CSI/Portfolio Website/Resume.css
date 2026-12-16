@@ -102,14 +102,12 @@ nav,
 .more,
 .email,
 .button,
-figcaption,
-.preview h3 {
+figcaption {
   display: flex;
   align-items: center;
 }
 .bar,
-.row,
-.preview h3 {
+.row {
   justify-content: space-between;
 }
 .bar {
@@ -365,31 +363,9 @@ em:after {
   grid-template-columns: 1fr 1fr;
   margin-top: 44px;
 }
-.preview {
-  display: block;
-}
-.preview img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1.85;
-  object-fit: cover;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  transition: 0.25s;
-}
-.preview:hover img {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px #13204316;
-}
 h3 {
   font-size: 24px;
   letter-spacing: -0.035em;
-}
-.preview h3 {
-  margin: 21px 0 8px;
-}
-.preview svg {
-  color: var(--blue);
 }
 #skill,
 #contact {
@@ -429,30 +405,6 @@ h3 {
 footer {
   padding: 26px 0;
   font-size: 14px;
-}
-dialog {
-  border: none;
-  border-radius: 16px;
-  padding: 24px;
-  width: min(90%, 900px);
-  color: inherit;
-}
-dialog::backdrop {
-  background: #11182cbb;
-}
-dialog img {
-  display: block;
-  width: 100%;
-  max-height: 60vh;
-  object-fit: contain;
-  margin: 14px 0;
-}
-dialog button {
-  font-size: 32px;
-  line-height: 1;
-}
-body:has(dialog[open]) {
-  overflow: hidden;
 }
 @media (max-width: 1000px) {
   .wrap {
@@ -615,19 +567,7 @@ body:has(dialog[open]) {
   font-size: 14px;
   font-weight: 800;
 }
-.featured:nth-child(n + 3),
-details {
+.featured:nth-child(n + 3) {
   border-top: 1px solid var(--line);
   padding-top: 28px;
-}
-details {
-  margin-top: 40px;
-}
-summary {
-  cursor: pointer;
-  font-weight: 800;
-  width: fit-content;
-}
-summary:hover {
-  color: var(--blue);
 }
