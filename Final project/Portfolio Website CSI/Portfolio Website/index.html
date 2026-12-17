@@ -29,78 +29,67 @@
     </svg>
     <a class="skip" href="#project">Skip to projects</a>
     <header>
-      <div class="wrap bar">
-        <a class="brand" href="#home" aria-label="Urbesh Mondal home">UM<span>.</span></a>
-        <nav id="links" aria-label="Main">
-          <a href="#home" aria-current="location">Home</a>
-          <a href="#project">Projects</a>
-          <a href="#skill">Skills</a>
-          <a href="#education">Education</a>
-        </nav>
-        <a class="button talk" href="#contact"
-          >Let's talk <svg><use href="#up" /></svg
-        ></a>
+      <div class="bar wrap">
+        <a class="brand" href="#home" aria-label="Urbesh Mondal home">UM<i>/</i></a>
+        <div class="location">Haldia, India</div>
         <button class="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">
-          <svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20" /></svg>
+          <svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20" /></svg>
         </button>
+        <nav id="links" aria-label="Main">
+          <a href="#home" aria-current="location">Home</a><a href="#project">Projects</a
+          ><a href="#skill">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+        </nav>
       </div>
     </header>
     <main>
       <section id="home">
-        <div class="wrap hero">
-          <div>
-            <div class="hello">
-              Hey, I'm <svg viewBox="0 0 44 40"><path d="M5 19 12 3M15 25 34 10M20 34 40 31" /></svg>
-            </div>
-            <h1>Urbesh Mondal<span>.</span></h1>
-            <h2>AI <span>&amp;</span> Machine Learning Engineer</h2>
-            <p>
-              I love engineering because it gives me a way to turn curiosity into tools people
-              can use. What draws me to AI and machine learning is the detective work of finding
-              patterns in messy data and testing whether they hold up on new examples.
-            </p>
-            <div class="actions">
-              <a class="button" href="#project"
-                >View projects <svg><use href="#down" /></svg
-              ></a>
-              <a class="button outline" href="https://github.com/Urbesh"
-                ><svg><use href="#github" /></svg>GitHub <svg><use href="#up" /></svg
-              ></a>
-            </div>
+        <div class="corners" aria-hidden="true"></div>
+        <div class="art" aria-hidden="true">
+          <div class="sun"></div>
+          <canvas class="orbit back"></canvas>
+          <img src="avatar.png" width="1122" height="1402" fetchpriority="high" alt="" />
+          <canvas class="orbit front"></canvas>
+        </div>
+        <div class="intro">
+          <h1>Urbesh <span>Mondal</span></h1>
+          <h2>AI <span>&amp;</span> Machine Learning Engineer</h2>
+          <p>
+            I love engineering because it gives me a way to turn curiosity into tools people can use.
+            What draws me to AI and machine learning is the detective work of finding patterns in messy
+            data and testing whether they hold up on new examples.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="#project"
+              >Explore my work <svg><use href="#down" /></svg
+            ></a>
+            <a class="button outline" href="#contact"
+              >Let's connect <svg><use href="#up" /></svg
+            ></a>
           </div>
-          <div class="art">
-            <figure>
-              <img
-                src="WhatsApp Image 2024-03-01 at 3.14.01 PM.jpeg"
-                alt="Urbesh Mondal"
-                width="438"
-                height="538"
-              />
-              <figcaption>
-                <svg><use href="#pin" /></svg>Haldia, India
-              </figcaption>
-            </figure>
-            <svg class="orbit" viewBox="0 0 130 110" aria-hidden="true">
-              <g transform="rotate(-29 65 55)">
-                <circle cx="65" cy="55" r="34" fill="#f9faff" />
-                <path
-                  d="M32 49C-34 52 17 72 100 64Q155 58 98 48M49 35q10-8 21-6M79 31l3 2M53 73q12 6 27 0"
-                />
-              </g>
-              <path
-                d="M16 14q0 10-9 11 9 1 9 12 1-11 10-12-9-1-10-11ZM110 76q0 8-8 9 8 1 8 10 2-9 9-10-8-1-9-9Z"
-              />
-            </svg>
-            <svg class="loop" viewBox="0 0 150 100" aria-hidden="true">
-              <path d="M4 68C58 107 104 40 69 38S58 116 142 13M115 20l28-10-4 28" />
-            </svg>
-            <svg class="stars" viewBox="0 0 74 85" aria-hidden="true">
-              <path
-                d="M29 8Q29 34 6 38q22 1 23 29 3-27 24-29Q31 35 29 8ZM57 53q0 12-10 14 10 0 10 13 1-13 12-13-10-2-12-14Z"
-              />
-            </svg>
+          <div class="social">
+            <a href="https://github.com/Urbesh" aria-label="GitHub"
+              ><svg><use href="#github" /></svg
+            ></a>
+            <a href="https://www.instagram.com/itz_shoyo/" aria-label="Instagram"
+              ><svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r=".6" /></svg
+            ></a>
+            <a href="mailto:urbeshmondal@gmail.com" aria-label="Email"
+              ><svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" /></svg
+            ></a>
           </div>
         </div>
+        <a href="#project" class="scroll"
+          >Scroll to explore <svg><use href="#down" /></svg
+        ></a>
+        <button class="motion" type="button" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg>
+        </button>
       </section>
       <section id="project" class="wrap block">
         <div class="row">
