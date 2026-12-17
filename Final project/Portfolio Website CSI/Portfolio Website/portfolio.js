@@ -90,12 +90,10 @@ paintArc(document.querySelector(".back"), false);
 paintArc(document.querySelector(".front"), true);
 
 const control = document.querySelector(".motion");
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function setPaused(paused) {
   document.body.classList.toggle("paused", paused);
   control.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
   control.querySelector("path").setAttribute("d", paused ? "M6 4L19 12 6 20Z" : "M8 5v14M16 5v14");
 }
 control.onclick = () => setPaused(!document.body.classList.contains("paused"));
-reduced.onchange = () => setPaused(reduced.matches);
-setPaused(reduced.matches);
+setPaused(false);
