@@ -33,6 +33,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the film portfolio
+        working-directory: film
+        run: npm ci && npm run build
       - name: Version portfolio assets
         run: python3 .github/build_pages.py _site
       - name: Upload artifact

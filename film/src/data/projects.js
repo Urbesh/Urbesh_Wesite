@@ -1,0 +1,17 @@
+export const PROJECTS=[
+{ id:"pitwall",title:"PitWall AI",frameLabel:"F1 / IN DEVELOPMENT",exposureTag:"35MM · REGRESSION",dotColor:"#ff6243",screenshot:"/images/pitwall.webp",
+overview:"How fast will the next lap be? I trained a Ridge model on the 2024 Bahrain GP using recent pace, trend and consistency. Across 289 evaluation laps it reduced mean absolute error from 0.295 to 0.267 seconds against a previous-lap baseline.",
+technologies:["Python","pandas","scikit-learn","OpenF1"],highlights:["Split laps chronologically to test future predictions","Compared three-lap features with simple baselines","Next step — evaluate on a second circuit"]},
+{id:"study",title:"Offline Study RAG",frameLabel:"LOCAL AI / RETRIEVAL",exposureTag:"35MM · SEARCH",dotColor:"#9D8CFF",screenshot:"/images/study.svg",repoUrl:"https://github.com/Urbesh/offline-study-rag",
+overview:"Ask a question about a recorded lecture and find the moment it was explained. After setup the entire search and answer pipeline runs offline.",
+technologies:["Streamlit","Whisper","ChromaDB","Ollama"],highlights:["Transcribe recordings with timestamps","Retrieve relevant transcript segments","Generate answers with a local model"]},
+{id:"price",title:"Car Price Prediction",frameLabel:"ML / REGRESSION",exposureTag:"35MM · FLASK",dotColor:"#44d9b4",screenshot:"/images/car.svg",repoUrl:"https://github.com/Urbesh/Car-Price-Prediction",
+overview:"Estimate a single car’s price or upload an inventory. I connected a random forest model to a Flask app that returns a downloadable batch of predictions.",
+technologies:["Python","pandas","scikit-learn","Flask"],highlights:["Prepare categorical and numeric features","Predict individual vehicle prices","Download batch predictions as CSV"]},
+{id:"race",title:"GitHub Race Dashboard",frameLabel:"AUTOMATION / SVG",exposureTag:"35MM · DATA",dotColor:"#ffa640",screenshot:"/images/dashboard.svg",repoUrl:"https://github.com/Urbesh/Urbesh",
+overview:"My GitHub activity presented as a racing dashboard. A scheduled Python script refreshes the graphics every day.",
+technologies:["Python","SVG","GitHub Actions"],highlights:["Contribution calendar","Profile statistics","Scheduled refresh"]},
+{id:"organizer",title:"Downloads Organizer",frameLabel:"AUTOMATION / FILES",exposureTag:"35MM · PYTHON",dotColor:"#9adff0",screenshot:"/images/files.svg",repoUrl:"https://github.com/Urbesh/Small_Python_projects/tree/main/File_Organizer",
+overview:"A small Python utility that sorts downloaded files by type. When two files share the same name, it keeps both copies.",
+technologies:["Python","os","shutil"],highlights:["Group files by extension","Move files into matching folders","Number duplicate filenames"]},
+].map((p,i)=>({...p,number:String(i+1).padStart(2,'0'),embeddable:false,previewType:p.id,description:p.overview}));

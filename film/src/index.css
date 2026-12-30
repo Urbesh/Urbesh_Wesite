@@ -1,0 +1,609 @@
+@import "tailwindcss";
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --hero-left: clamp(30px, 3.8vw, 96px);
+  --hero-right: max(clamp(30px, 3.8vw, 96px), calc(var(--safe-right) + 18px));
+  --hero-first-top: clamp(102px, 13.5svh, 186px);
+  --hero-name-size: clamp(6.6rem, 11.2vw, 13.2rem);
+
+  /* Locked Character coordinate system */
+  --char-h: 105svh;
+  --char-base-bottom: 0px;
+  --hero-halo-size: min(44vw, 76svh);
+}
+
+@media (min-width: 1921px) {
+  :root {
+    --hero-left: clamp(64px, 4.2vw, 140px);
+    --hero-right: clamp(64px, 4.2vw, 140px);
+    --hero-first-top: clamp(148px, 14.5svh, 280px);
+    --hero-name-size: clamp(8.5rem, 7.8vw, 13.5rem);
+  }
+}
+
+@media (max-width: 1320px) {
+  :root {
+    --hero-first-top: clamp(98px, 13svh, 152px);
+    --hero-name-size: clamp(5.4rem, 10.2vw, 9.2rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --hero-left: clamp(24px, 3.5vw, 44px);
+    --hero-right: max(clamp(24px, 3.5vw, 44px), calc(var(--safe-right) + 16px));
+    --hero-first-top: clamp(90px, 12svh, 128px);
+    --hero-name-size: clamp(4.2rem, 10.4vw, 6.8rem);
+    --char-h: min(92svh, 88vw);
+    --char-base-bottom: 0px;
+    --hero-halo-size: min(56vw, 62svh);
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  :root {
+    --char-h: min(62svh, 82vw);
+    --char-base-bottom: 0px;
+    --hero-halo-size: min(56vw, 44svh);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --hero-left: max(24px, calc(var(--safe-left) + 20px));
+    --hero-right: max(24px, calc(var(--safe-right) + 20px));
+    --hero-first-top: calc(var(--safe-top) + 108px);
+    --hero-name-size: clamp(3.05rem, 14.5vw, 4.65rem);
+    --char-h: min(52svh, 86vw);
+    --char-base-bottom: 0px;
+    --hero-halo-size: calc(var(--char-h) * 0.76);
+  }
+}
+
+/* Slightly larger balanced character on taller modern phones (e.g., iPhone 14/15/16, Pixel) */
+@media (max-width: 640px) and (min-height: 760px) {
+  :root {
+    --hero-first-top: calc(var(--safe-top) + 122px);
+    --char-h: min(52svh, 94vw);
+    --hero-halo-size: calc(var(--char-h) * 0.72);
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  :root {
+    --hero-left: max(24px, calc(var(--safe-left) + 18px));
+    --hero-right: max(24px, calc(var(--safe-right) + 18px));
+    --hero-first-top: calc(var(--safe-top) + clamp(64px, 16svh, 80px));
+    --hero-name-size: clamp(2.15rem, 10.5svh, 3.35rem);
+    --char-h: 105svh;
+    --char-base-bottom: 0px;
+    --hero-halo-size: min(38vw, 74svh);
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #090807;
+    overflow-x: clip;
+  }
+}
+
+/* ==========================================================================
+   Sticky Cinema Stage — Zero-Seam Portal Morph from Hero to Work
+   ========================================================================== */
+
+.portfolio-cinema-stage {
+  position: relative;
+  width: 100%;
+  min-height: 260vh;
+  min-height: 260svh;
+}
+
+.portfolio-morph-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 260vh;
+  height: 260svh;
+  pointer-events: none;
+}
+
+.portfolio-cinema-anchor {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.portfolio-cinema-anchor--home {
+  top: 0;
+  height: 1px;
+}
+
+.portfolio-cinema-anchor--work {
+  top: 160vh;
+  top: 160svh;
+  height: 1px;
+}
+
+.portfolio-cinema-viewport {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background-color: #090807;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.portfolio-cinema-warm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #f2e8de 0%, #f7f1eb 100%);
+  will-change: opacity;
+}
+
+.portfolio-cinema-viewport--work .portfolio-header,
+.portfolio-cinema-viewport--work .hero-audio,
+.portfolio-cinema-viewport--work .hero-intro,
+.portfolio-cinema-viewport--work .hero-scroll {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   HeroBackground — Phase 1 Atmospheric Canvas, Halo & Corner Markers
+   ========================================================================== */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* Layer 1: Base obsidian darkroom gradient matching About & Contact */
+.hero-bg__base {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #090807 0%,
+    #090807 28%,
+    #0d0a08 56%,
+    #140e0a 100%
+  );
+}
+
+/* Layer 2: Soft tungsten projector spill across center & lower darkroom */
+.hero-bg__warm-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 48% 46% at 49.5% 42%,
+      rgba(240, 178, 109, 0.22) 0%,
+      rgba(176, 104, 42, 0.14) 40%,
+      rgba(54, 28, 12, 0.08) 68%,
+      rgba(9, 8, 7, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 78% 44% at 50% 76%,
+      rgba(104, 58, 24, 0.48) 0%,
+      rgba(54, 30, 14, 0.32) 38%,
+      rgba(22, 14, 9, 0.18) 68%,
+      rgba(9, 8, 7, 0) 90%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(9, 8, 7, 0) 0%,
+      rgba(9, 8, 7, 0) 44%,
+      rgba(28, 18, 10, 0.38) 76%,
+      rgba(68, 38, 16, 0.48) 100%
+    );
+}
+
+/* Layer 3: Subtle warm amber floor wash — never garish neon */
+.hero-bg__bottom-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 62% 30% at 50% 102%,
+      rgba(232, 152, 74, 0.48) 0%,
+      rgba(174, 96, 36, 0.34) 26%,
+      rgba(92, 46, 16, 0.2) 56%,
+      rgba(22, 14, 9, 0.08) 80%,
+      rgba(9, 8, 7, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 96% 36% at 50% 104%,
+      rgba(196, 118, 48, 0.24) 0%,
+      rgba(112, 58, 20, 0.18) 38%,
+      rgba(36, 20, 10, 0.08) 72%,
+      rgba(9, 8, 7, 0) 100%
+    );
+}
+
+/* Upper corner vignette safeguard to keep upper frame deep velvety obsidian */
+.hero-bg__upper-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 52% 44% at 0% 0%,
+      #090807 0%,
+      rgba(9, 8, 7, 0.72) 48%,
+      rgba(9, 8, 7, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 52% 44% at 100% 0%,
+      #090807 0%,
+      rgba(9, 8, 7, 0.72) 48%,
+      rgba(9, 8, 7, 0) 100%
+    );
+}
+
+/* Central Tungsten Halo Disc — warm cinema backlight behind the character */
+.hero-bg__halo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: 49.5% 40%;
+  will-change: transform, opacity;
+}
+
+.hero-bg__halo-parallax {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-bg__halo {
+  position: absolute;
+  left: 49.5%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  width: var(--hero-halo-size);
+  height: var(--hero-halo-size);
+  border-radius: 50%;
+  pointer-events: none;
+  backface-visibility: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(248, 204, 142, 0.92) 0%,
+    rgba(226, 152, 74, 0.86) 32%,
+    rgba(168, 88, 32, 0.72) 66%,
+    rgba(92, 42, 14, 0.42) 88%,
+    rgba(9, 8, 7, 0) 100%
+  );
+  border: none;
+  box-shadow:
+    0 0 32px rgba(240, 178, 109, 0.2),
+    inset 0 0 38px rgba(255, 224, 178, 0.14);
+}
+
+/* Soft outer ambient aura rendered as a radial gradient (no expensive 218px blur shadow on scale) */
+.hero-bg__halo::before {
+  content: '';
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(212, 128, 52, 0.2) 0%,
+    rgba(154, 78, 24, 0.12) 48%,
+    rgba(9, 8, 7, 0) 74%
+  );
+}
+
+/* Engraved brushed-brass 35mm camera lens & aperture ring */
+.hero-lens-ring {
+  position: absolute;
+  inset: -14.5%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-lens-ring__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.hero-lens-ring__drift {
+  transform-origin: 500px 500px;
+  animation: heroLensIrisDrift 120s linear infinite;
+}
+
+@keyframes heroLensIrisDrift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-lens-ring__label {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  fill: rgba(248, 218, 174, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-lens-ring__label--muted {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  fill: rgba(244, 206, 152, 0.44);
+}
+
+@media (max-width: 640px) {
+  .hero-lens-ring {
+    inset: -13%;
+  }
+
+  .hero-lens-ring__label {
+    font-size: 16px;
+  }
+
+  .hero-lens-ring__label--muted {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lens-ring__drift {
+    animation: none;
+  }
+}
+
+/* Authentic 16fps 35mm old-film overlay canvas over the hero opening title card */
+.hero-bg__flicker {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.hero-bg__flicker-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg__flicker {
+    display: none;
+  }
+}
+
+/* Portal Shockwave Rings, Floating Light Motes & Sunlit Peach-Ivory Bloom */
+.portal-shockwave-ring {
+  position: absolute;
+  left: 49.5%;
+  top: 40%;
+  width: calc(var(--hero-halo-size) * 1.04);
+  height: calc(var(--hero-halo-size) * 1.04);
+  margin-left: calc(var(--hero-halo-size) * -0.52);
+  margin-top: calc(var(--hero-halo-size) * -0.52);
+  border-radius: 50%;
+  z-index: 16;
+  pointer-events: none;
+  border: 2px solid rgba(255, 168, 92, 0.72);
+  box-shadow: 0 0 24px rgba(255, 120, 31, 0.42);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.portal-shockwave-ring--soft {
+  border-width: 1.5px;
+  border-color: rgba(247, 241, 235, 0.8);
+  box-shadow: 0 0 28px rgba(243, 197, 168, 0.48);
+}
+
+.portal-light-bloom {
+  position: absolute;
+  inset: -12%;
+  z-index: 17;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 52% 40%,
+      rgba(247, 241, 235, 0.92) 0%,
+      rgba(243, 197, 168, 0.78) 28%,
+      rgba(255, 120, 31, 0.42) 56%,
+      rgba(232, 117, 36, 0) 82%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(255, 120, 31, 0.55) 0%,
+      rgba(232, 117, 36, 0.25) 38%,
+      rgba(247, 241, 235, 0) 72%
+    );
+  will-change: transform, opacity;
+}
+
+.portal-mote {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 17;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 244, 230, 0.92) 0%,
+    rgba(255, 152, 72, 0.52) 38%,
+    rgba(232, 117, 36, 0.14) 68%,
+    rgba(232, 117, 36, 0) 100%
+  );
+  will-change: transform, opacity;
+}
+
+/* Brushed-brass cinema viewfinder corner brackets */
+.hero-bg__corner {
+  position: absolute;
+  width: clamp(18px, 1.45vw, 32px);
+  height: clamp(18px, 1.45vw, 32px);
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0.72;
+  border-color: rgba(240, 198, 142, 0.58);
+  border-style: solid;
+  border-width: 0;
+  border-radius: 0;
+}
+
+.hero-bg__corner--tl {
+  top: calc(var(--safe-top) + clamp(14px, 1.35vw, 32px));
+  left: calc(var(--safe-left) + clamp(14px, 1.35vw, 32px));
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.hero-bg__corner--tr {
+  top: calc(var(--safe-top) + clamp(14px, 1.35vw, 32px));
+  right: calc(var(--safe-right) + clamp(14px, 1.35vw, 32px));
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.hero-bg__corner--bl {
+  bottom: calc(var(--safe-bottom) + clamp(14px, 1.35vw, 32px));
+  left: calc(var(--safe-left) + clamp(14px, 1.35vw, 32px));
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.hero-bg__corner--br {
+  bottom: calc(var(--safe-bottom) + clamp(14px, 1.35vw, 32px));
+  right: calc(var(--safe-right) + clamp(14px, 1.35vw, 32px));
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.hero-bg__frame-tag {
+  position: absolute;
+  bottom: calc(var(--safe-bottom) + clamp(18px, 1.6vw, 38px));
+  z-index: 6;
+  pointer-events: none;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244, 232, 214, 0.52);
+  white-space: nowrap;
+}
+
+.hero-bg__frame-tag--bl {
+  left: calc(var(--safe-left) + clamp(38px, 3.2vw, 72px));
+}
+
+.hero-bg__frame-tag--br {
+  right: calc(var(--safe-right) + clamp(38px, 3.2vw, 72px));
+}
+
+@media (max-width: 640px) {
+  .hero-bg__frame-tag {
+    display: none;
+  }
+}
+
+/* Portrait tablet & mobile: center orange halo directly behind the character's head/visor */
+@media (max-width: 900px) and (orientation: portrait) {
+  .hero-bg__halo-wrap {
+    transform-origin: 50% calc(100% - var(--char-h) * 0.62);
+  }
+
+  .hero-bg__halo,
+  .portal-shockwave-ring {
+    left: 50%;
+    top: calc(100% - var(--char-h) * 0.62);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-bg__corner {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-bg__corner--tl {
+    top: calc(var(--safe-top) + 10px);
+    left: calc(var(--safe-left) + 10px);
+  }
+
+  .hero-bg__corner--tr {
+    top: calc(var(--safe-top) + 10px);
+    right: calc(var(--safe-right) + 10px);
+  }
+
+  .hero-bg__corner--bl {
+    bottom: calc(var(--safe-bottom) + 10px);
+    left: calc(var(--safe-left) + 10px);
+  }
+
+  .hero-bg__corner--br {
+    bottom: calc(var(--safe-bottom) + 10px);
+    right: calc(var(--safe-right) + 10px);
+  }
+
+  .hero-bg__halo-wrap {
+    transform-origin: 50% calc(100% - var(--char-h) * 0.62);
+  }
+
+  .hero-bg__halo,
+  .portal-shockwave-ring {
+    left: 50%;
+    top: calc(100% - var(--char-h) * 0.62);
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero-bg__halo-wrap {
+    transform-origin: 49.5% 44%;
+  }
+
+  .hero-bg__halo,
+  .portal-shockwave-ring {
+    left: 49.5%;
+    top: 44%;
+  }
+}

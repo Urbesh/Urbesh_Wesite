@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Navbar — Portfolio Header & UM/ Branding
+   Isolated styling floating above the hero artwork without altering it.
+   ========================================================================== */
+
+.portfolio-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--safe-top, 0px) + 90px);
+  padding: calc(var(--safe-top, 0px) + 26px) max(4vw, calc(var(--safe-right, 0px) + 20px)) 0 max(4vw, calc(var(--safe-left, 0px) + 20px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  z-index: 40;
+  box-sizing: border-box;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Left Zone: UM/ Brand Mark + Horizontal Accent Line */
+.portfolio-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.portfolio-brand__logo {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 46px;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: #f5f1e8;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+  transition: color 250ms ease, text-shadow 250ms ease;
+}
+
+.portfolio-brand__logo-img {
+  display: block;
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 250ms ease, transform 250ms ease;
+}
+
+.portfolio-brand__logo:hover .portfolio-brand__logo-img {
+  filter: drop-shadow(0 0 12px rgba(255, 138, 50, 0.36));
+}
+
+.portfolio-brand__logo:hover {
+  color: #f5f1e8;
+  text-shadow: 0 0 12px rgba(255, 138, 50, 0.32);
+}
+
+.portfolio-brand__logo:focus-visible {
+  outline: 2px solid #ff8a32;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.portfolio-brand__line {
+  display: block;
+  width: clamp(110px, 11.7vw, 195px);
+  height: 2px;
+  background-color: rgba(245, 241, 232, 0.75);
+  flex-shrink: 0;
+}
+
+/* Right Zone: Desktop & Tablet Navigation Menu */
+.portfolio-nav {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.portfolio-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 38px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portfolio-nav__item {
+  display: flex;
+  align-items: center;
+}
+
+.portfolio-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  color: #f5f1e8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 30px;
+  padding: 11px 2px;
+  cursor: pointer;
+  transition:
+    color 250ms ease,
+    text-shadow 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.portfolio-nav__link:hover {
+  color: #ff8a32;
+  text-shadow: 0 0 10px rgba(255, 138, 50, 0.45);
+}
+
+.portfolio-nav__link:focus-visible {
+  outline: 2px solid #ff8a32;
+  outline-offset: 4px;
+}
+
+.portfolio-nav__link--active {
+  border: 1.5px solid #ff7518;
+  border-radius: 30px;
+  padding: 11px 27px;
+  background: transparent;
+  box-shadow: 0 0 8px rgba(255, 117, 24, 0.55);
+  color: #f5f1e8;
+}
+
+.portfolio-nav__link--active:hover {
+  color: #ff8a32;
+  border-color: #ff8a32;
+  box-shadow: 0 0 11px rgba(255, 138, 50, 0.65);
+  text-shadow: 0 0 10px rgba(255, 138, 50, 0.42);
+}
+
+/* Mobile Hamburger Toggle (hidden on desktop/tablet) */
+.portfolio-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1.5px solid rgba(245, 241, 232, 0.24);
+  border-radius: 10px;
+  color: #f5f1e8;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.portfolio-menu-toggle:hover {
+  color: #ff8a32;
+  border-color: #ff7518;
+  box-shadow: 0 0 8px rgba(255, 117, 24, 0.45);
+}
+
+.portfolio-menu-toggle:focus-visible {
+  outline: 2px solid #ff8a32;
+  outline-offset: 4px;
+}
+
+/* Mobile Slide-Down Drawer */
+.portfolio-mobile-menu {
+  display: none;
+}
+
+/* Large / 4K / Ultrawide Monitor Scaling */
+@media (min-width: 1921px) {
+  .portfolio-header {
+    height: calc(var(--safe-top, 0px) + clamp(96px, 5.2vw, 132px));
+    padding: calc(var(--safe-top, 0px) + clamp(28px, 1.8vw, 44px)) clamp(64px, 4.2vw, 140px) 0;
+  }
+
+  .portfolio-brand {
+    gap: clamp(22px, 1.5vw, 34px);
+  }
+
+  .portfolio-brand__logo {
+    font-size: clamp(48px, 2.8vw, 68px);
+    letter-spacing: -0.04em;
+  }
+
+  .portfolio-brand__line {
+    width: clamp(195px, 11vw, 280px);
+    height: 2px;
+  }
+
+  .portfolio-nav__list {
+    gap: clamp(34px, 2.4vw, 56px);
+  }
+
+  .portfolio-nav__link {
+    font-size: clamp(18px, 1vw, 24px);
+    padding: 13px 4px;
+  }
+
+  .portfolio-nav__link--active {
+    padding: 13px clamp(28px, 1.8vw, 40px);
+  }
+}
+
+/* Tablet Adjustments */
+@media (max-width: 1024px) {
+  .portfolio-header {
+    padding: 24px 3.5vw 0;
+    height: 82px;
+  }
+
+  .portfolio-brand {
+    gap: 16px;
+  }
+
+  .portfolio-brand__logo {
+    font-size: 38px;
+    letter-spacing: -1.6px;
+  }
+
+  .portfolio-brand__line {
+    width: clamp(56px, 8.5vw, 115px);
+  }
+
+  .portfolio-nav__list {
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  .portfolio-nav__link {
+    font-size: 15px;
+    padding: 9px 2px;
+  }
+
+  .portfolio-nav__link--active {
+    padding: 9px 20px;
+  }
+}
+
+/* Mobile Layout (Compact Logo + Clean Hamburger Menu) */
+@media (max-width: 768px) {
+  .portfolio-header {
+    padding: calc(var(--safe-top, 0px) + 18px) max(clamp(22px, 3.5vw, 44px), calc(var(--safe-right, 0px) + 16px)) 0 max(clamp(22px, 3.5vw, 44px), calc(var(--safe-left, 0px) + 16px));
+    height: calc(var(--safe-top, 0px) + 72px);
+  }
+
+  .portfolio-brand {
+    gap: 12px;
+  }
+
+  .portfolio-brand__logo {
+    font-size: 32px;
+    letter-spacing: -1.4px;
+  }
+
+  .portfolio-brand__line {
+    width: clamp(32px, 10vw, 56px);
+  }
+
+  .portfolio-nav {
+    display: none;
+  }
+
+  .portfolio-menu-toggle {
+    display: inline-flex;
+  }
+
+  .portfolio-mobile-menu {
+    display: block;
+    position: absolute;
+    top: calc(var(--safe-top, 0px) + 74px);
+    right: max(18px, calc(var(--safe-right, 0px) + 14px));
+    left: max(18px, calc(var(--safe-left, 0px) + 14px));
+    background-color: rgba(11, 11, 13, 0.96);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(245, 241, 232, 0.14);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.72),
+      0 0 18px rgba(139, 43, 226, 0.14);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 250ms ease;
+    z-index: 45;
+  }
+
+  .portfolio-mobile-menu--open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .portfolio-mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .portfolio-mobile-menu__item {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .portfolio-mobile-menu__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 148px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #f5f1e8;
+    text-decoration: none;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 30px;
+    padding: 10px 26px;
+    cursor: pointer;
+    transition:
+      color 250ms ease,
+      text-shadow 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  .portfolio-mobile-menu__link:hover {
+    color: #ff8a32;
+    text-shadow: 0 0 10px rgba(255, 138, 50, 0.45);
+  }
+
+  .portfolio-mobile-menu__link:focus-visible {
+    outline: 2px solid #ff8a32;
+    outline-offset: 4px;
+  }
+
+  .portfolio-mobile-menu__link--active {
+    border: 1.5px solid #ff7518;
+    box-shadow: 0 0 8px rgba(255, 117, 24, 0.55);
+    color: #f5f1e8;
+  }
+}
+
+/* Align compact mobile navbar cleanly inside corner brackets and on the editorial rail */
+@media (max-width: 640px) {
+  .portfolio-header {
+    padding: calc(var(--safe-top, 0px) + 18px) var(--hero-right) 0 var(--hero-left);
+    height: calc(var(--safe-top, 0px) + 64px);
+  }
+
+  .portfolio-brand__logo {
+    font-size: 28px;
+    letter-spacing: -1.2px;
+  }
+
+  .portfolio-brand__line {
+    width: 28px;
+  }
+
+  .portfolio-menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .portfolio-mobile-menu {
+    top: calc(var(--safe-top, 0px) + 68px);
+    right: var(--hero-right);
+    left: var(--hero-left);
+  }
+}
+
+/* Rotated Mobile Landscape (short viewport height) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .portfolio-header {
+    height: calc(var(--safe-top, 0px) + 56px);
+    padding: calc(var(--safe-top, 0px) + 12px) max(22px, calc(var(--safe-right, 0px) + 18px)) 0 max(22px, calc(var(--safe-left, 0px) + 18px));
+  }
+
+  .portfolio-brand {
+    gap: 12px;
+  }
+
+  .portfolio-brand__logo {
+    font-size: 28px;
+    letter-spacing: -1.2px;
+  }
+
+  .portfolio-brand__line {
+    width: 36px;
+  }
+
+  .portfolio-nav__list {
+    gap: 14px;
+  }
+
+  .portfolio-nav__link {
+    font-size: 13px;
+    padding: 7px 2px;
+  }
+
+  .portfolio-nav__link--active {
+    padding: 7px 16px;
+  }
+
+  .portfolio-mobile-menu {
+    top: calc(var(--safe-top, 0px) + 58px);
+    padding: 12px 16px;
+  }
+
+  .portfolio-mobile-menu__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .portfolio-mobile-menu__item {
+    width: auto;
+  }
+
+  .portfolio-mobile-menu__link {
+    min-width: auto;
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-brand__logo,
+  .portfolio-nav__link,
+  .portfolio-menu-toggle,
+  .portfolio-mobile-menu,
+  .portfolio-mobile-menu__link {
+    transition: none;
+  }
+}

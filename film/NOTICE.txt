@@ -1,0 +1,5 @@
+This site adapts the portfolio by Ankan Giri at https://github.com/Ankan0503/Portfolio
+Source revision 9abc3324cf965aa4c955ec506c92e6002ea42363.
+The original src/App.jsx carries an Apache-2.0 identifier. See Apache-2.0.txt.
+Modified for Urbesh Mondal with different projects, identity, contact workflow, portfolio copy, profile pages, silent playback, embedded assets and packaging.
+The source repository has no root license file. This notice does not claim ownership of the original illustrations, 3D artwork or other third-party material.
