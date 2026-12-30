@@ -203,7 +203,7 @@ export const PHOTO_ALBUM_SPREADS = [
       description: 'I came for the speed, stayed for the engineering, the strategy, and the stories hidden in every lap.',
       photos: [
         {
-          src: '/src/assets/images/F1 sunset.webp',
+          src: '/src/assets/images/F1_sunset.webp',
           alt: 'Formula 1 racing car speeding through a circuit at golden hour',
           tilt: -1.8,
           objectPosition: '50% 54%',
