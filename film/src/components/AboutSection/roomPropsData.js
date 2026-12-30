@@ -112,10 +112,12 @@ export const DIRECTOR_SLATE_DATA = {
 };
 
 export const JOURNEY_FRAMES = [
- {code:'01A',era:'Engineering',title:'Learning from data',caption:'At Haldia Institute of Technology I study artificial intelligence and machine learning. I like turning questions into experiments I can measure.'},
- {code:'02A',era:'Retrieval',title:'A lecture, searchable',caption:'I built an offline study tool that transcribes a lecture and takes me back to the moment a topic came up.'},
- {code:'03A',era:'Formula 1',title:'Reading the race',caption:'PitWall AI brings my love of racing into my engineering work. I am starting with predicting the next lap before tackling pit strategy.'}];
- export const UNEXPOSED_REEL_DATA = {
+  { code: '01A', era: 'Engineering', title: 'Learning from data', caption: 'At Haldia Institute of Technology I study artificial intelligence and machine learning. I like turning questions into experiments I can measure.' },
+  { code: '02A', era: 'Retrieval', title: 'A lecture, searchable', caption: 'I built an offline study tool that transcribes a lecture and takes me back to the moment a topic came up.' },
+  { code: '03A', era: 'Formula 1', title: 'Reading the race', caption: 'PitWall AI brings my love of racing into my engineering work. I am starting with predicting the next lap before tackling pit strategy.' },
+];
+
+export const UNEXPOSED_REEL_DATA = {
   code: '04A',
   tag: 'UNEXPOSED',
   stock: '35MM · UNDEVELOPED',
@@ -173,11 +175,11 @@ export const PHOTO_ALBUM_SPREADS = [
       pageNum: '02',
       stamp: 'CITY STUDY',
       heading: 'City After Dusk',
-      description: 'Wet tram rails and amber lamps rolling past after evening rain.',
+      description: 'Dust rising along the riverside, crowded evening walks, and a city that never seems to be in a hurry. This is home.',
       photos: [
         {
-          src: '/src/assets/images/album_kolkata_dusk_1797705401943.avif',
-          alt: 'Vintage yellow taxi crossing wet tram tracks in Kolkata at golden dusk',
+          src: '/src/assets/images/Haldia_riverside.avif',
+          alt: 'People strolling along the Haldia riverside at golden hour, with boats and distant port cranes',
           tilt: 1.6,
           objectPosition: '50% 50%',
           zoom: 1.02,
@@ -186,7 +188,7 @@ export const PHOTO_ALBUM_SPREADS = [
         {
           isEmptySlot: true,
           tilt: -1.9,
-          slotLabel: 'TRAM LINE 35MM',
+          slotLabel: 'RIVER SIDE 35MM',
         },
       ],
     },
@@ -196,48 +198,59 @@ export const PHOTO_ALBUM_SPREADS = [
     label: 'Frames 03–04',
     left: {
       pageNum: '03',
-      stamp: 'COASTAL STUDY',
-      heading: 'Blue Hour Cove',
-      description: 'Volcanic rocks, a distant lighthouse, and a quiet reset between semesters.',
+      stamp: 'FORMULA 1 · LIGHTS OUT',
+      heading: 'Beyond the Checkered Flag',
+      description: 'I came for the speed, stayed for the engineering, the strategy, and the stories hidden in every lap.',
       photos: [
         {
-          src: '/src/assets/images/album_coastal_horizon_1797705403851.avif',
-          alt: 'Moody blue-hour coastline in Goa with dark volcanic rocks and a distant lit lighthouse',
+          src: '/src/assets/images/F1 sunset.webp',
+          alt: 'Formula 1 racing car speeding through a circuit at golden hour',
           tilt: -1.8,
           objectPosition: '50% 54%',
           zoom: 1.04,
           tapeVariant: 'diagonal-b',
         },
         {
-          isEmptySlot: true,
+          src: '/src/assets/images/F1_crew.webp',
+          alt: 'Formula 1 mechanics working on the front suspension',
           tilt: 2.1,
-          slotLabel: 'COASTLINE 02',
+          objectPosition: '50% 50%',
+          zoom: 1.0,
+          tapeVariant: 'top-center',
         },
         {
           isEmptySlot: true,
           tilt: -1.3,
-          slotLabel: 'LIGHTHOUSE',
+          slotLabel: 'BOX BOX BOX',
         },
       ],
     },
     right: {
       pageNum: '04',
-      stamp: 'MOUNTAIN STUDY',
-      heading: 'Above the Ridge',
-      description: 'First light breaking over the misty foothills before the mountain road woke up.',
+      stamp: 'TRAVEL DIARIES',
+      heading: 'Somewhere Along the Way',
+      description: 'From the turquoise waters of Andaman to the timeless ghats of Banaras, collecting stories wherever I go.',
       photos: [
         {
-          src: '/src/assets/images/album_himalayan_dawn_1797705404070.avif',
-          alt: 'Misty winding mountain road in the Darjeeling foothills at sunrise',
+          src: '/src/assets/images/Andaman.avif',
+          alt: 'Turquoise waters and tropical beaches of the Andaman Islands',
           tilt: 1.7,
           objectPosition: '50% 50%',
           zoom: 1.02,
           tapeVariant: 'diagonal-a',
         },
         {
-          isEmptySlot: true,
+          src: '/src/assets/images/Banaras.webp',
+          alt: 'Amber-lit ghats of Banaras overlooking wooden boats and golden reflections on the Ganga at night',
           tilt: -2.0,
-          slotLabel: 'FOOTHILLS 02',
+          objectPosition: '50% 50%',
+          zoom: 1.0,
+          tapeVariant: 'top-center',
+        },
+        {
+          isEmptySlot: true,
+          tilt: 1.4,
+          slotLabel: 'NEXT DESTINATION',
         },
       ],
     },
